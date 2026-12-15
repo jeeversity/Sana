@@ -3,258 +3,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Shafquat | The Birthday Experience</title>
 
-<title>Happy Birthday Shafquat 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
 
-<div class="background-stars"></div>
+<div class="noise"></div>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div id="particles"></div>
 
-<button id="musicBtn" class="music-btn">🎵 Music OFF</button>
+<header class="topbar">
+    <div class="brand">S<span>.</span></div>
+    <div class="top-label">A CELEBRATION OF YOU</div>
+    <button id="soundBtn">♫ MUSIC</button>
+</header>
 
-<main class="container">
+<main>
 
-<!-- WELCOME SCREEN -->
+<!-- INTRO -->
+<section class="page active" id="intro">
 
-<section class="screen active" id="welcome">
+    <div class="eyebrow">✦ A VERY SPECIAL DAY ✦</div>
 
-    <div class="crown">👑</div>
+    <div class="intro-ring">
+        <div class="ring-inner">S</div>
+    </div>
 
-    <p class="gold-text">A SPECIAL SURPRISE FOR YOU</p>
+    <p class="small-gold">THIS EXPERIENCE IS CREATED FOR</p>
 
-    <h1>Happy Birthday<br>
-    <span>Shafquat</span> 💖</h1>
+    <h1>SHAFQUAT<span>.</span></h1>
 
-    <p class="description">
-        Someone has created something special just for you.
-        Are you ready for this beautiful surprise?
+    <p class="intro-sub">
+        Some people deserve more than just a birthday wish.
+        They deserve an unforgettable experience.
     </p>
 
-    <button class="main-btn" id="startBtn">
-        START YOUR SURPRISE ✨
+    <div class="gold-line"></div>
+
+    <button class="gold-button" id="begin">
+        ENTER YOUR EXPERIENCE →
     </button>
 
-    <p class="small-text">Made with ❤️ just for you</p>
+    <p class="micro">A LITTLE MYSTERY. A LOT OF MEMORIES.</p>
 
 </section>
 
 
-<!-- TASK 1 -->
+<!-- MUSIC -->
+<section class="page" id="musicPage">
 
-<section class="screen" id="task1">
+    <div class="section-tag">01 / THE SOUNDTRACK</div>
 
-    <p class="gold-text">MISSION 01 / 03</p>
+    <h2>Let's set the <em>mood.</em></h2>
 
-    <h2>Find The Hidden Stars ⭐</h2>
-
-    <p class="description">
-        Find all 3 magical stars to unlock your next surprise!
+    <p class="muted">
+        Every special moment deserves a special soundtrack.
+        This one is dedicated to you.
     </p>
 
-    <div class="star-area">
+    <div class="music-card">
 
-        <button class="hidden-star" style="--x:15%;--y:25%">⭐</button>
+        <div class="music-art">♫</div>
 
-        <button class="hidden-star" style="--x:75%;--y:20%">⭐</button>
+        <div class="music-info">
+            <div class="track-label">SPECIAL DEDICATION</div>
+            <h3>Whenever, Wherever</h3>
+            <p>Shakira · Official Music Video</p>
+        </div>
 
-        <button class="hidden-star" style="--x:50%;--y:75%">⭐</button>
+        <div class="youtube-box">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/weRHyjj34ZE?rel=0"
+                title="Shakira Whenever Wherever"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <p class="music-note">
+            Press play to enjoy your special song ❤️
+        </p>
 
     </div>
 
-    <p class="progress" id="starProgress">
-        0 / 3 Stars Found
-    </p>
+    <button class="gold-button" data-next="mission">
+        CONTINUE THE EXPERIENCE →
+    </button>
 
 </section>
 
 
-<!-- TASK 2 -->
+<!-- MISSION INTRO -->
+<section class="page" id="mission">
 
-<section class="screen" id="task2">
+    <div class="section-tag">THE BIRTHDAY CHALLENGE</div>
 
-    <p class="gold-text">MISSION 02 / 03</p>
+    <div class="mission-symbol">♛</div>
 
-    <div class="big-emoji">🧠</div>
+    <h2>Not everyone gets<br><em>the final surprise.</em></h2>
 
-    <h2>A Little Birthday Quiz!</h2>
-
-    <p class="description">
-        Who is the most special person today?
+    <p class="muted">
+        Five missions stand between you and your birthday
+        celebration. Use your brain, patience and logic.
     </p>
 
-    <div class="quiz-options">
-
-        <button class="quiz-btn">
-            My Best Friend ❤️
-        </button>
-
-        <button class="quiz-btn correct">
-            SHAFQUAT! 👑
-        </button>
-
-        <button class="quiz-btn">
-            Nobody 😜
-        </button>
-
+    <div class="difficulty">
+        <span>LEVEL</span>
+        <strong>HARD</strong>
+        <span>★★★★★</span>
     </div>
 
-    <p id="quizMessage"></p>
+    <div class="mission-list">
+        <div>01 <span>Cryptic Code</span><b>HARD</b></div>
+        <div>02 <span>Number Sequence</span><b>HARD</b></div>
+        <div>03 <span>Logic Mystery</span><b>HARD</b></div>
+        <div>04 <span>Binary Decoder</span><b>HARD</b></div>
+        <div>05 <span>Final Password</span><b>HARD</b></div>
+    </div>
+
+    <button class="gold-button" id="startMissions">
+        ACCEPT THE CHALLENGE →
+    </button>
+
+</section>
+
+
+<!-- PUZZLE -->
+<section class="page" id="puzzle">
+
+    <div class="game-top">
+        <span id="missionNumber">MISSION 01 / 05</span>
+        <span class="hard-tag">HARD LEVEL</span>
+    </div>
+
+    <div class="progress-track">
+        <div id="progressBar"></div>
+    </div>
+
+    <div class="puzzle-card">
+
+        <div class="puzzle-icon" id="puzzleIcon">⌘</div>
+
+        <div class="section-tag" id="puzzleType"></div>
+
+        <h2 id="puzzleTitle"></h2>
+
+        <p class="puzzle-description" id="puzzleDescription"></p>
+
+        <div class="clue-box" id="clueBox"></div>
+
+        <div id="puzzleExtra"></div>
+
+        <input
+            type="text"
+            id="answerInput"
+            placeholder="ENTER YOUR ANSWER"
+            autocomplete="off"
+            spellcheck="false">
+
+        <p id="feedback"></p>
+
+        <button class="gold-button" id="submitAnswer">
+            SUBMIT ANSWER →
+        </button>
+
+        <button class="hint-button" id="hintButton">
+            UNLOCK A HINT
+        </button>
+
+        <p id="hintText"></p>
+
+    </div>
 
 </section>
 
 
 <!-- PHOTO GALLERY -->
+<section class="page" id="memories">
 
-<section class="screen" id="gallery">
+    <div class="section-tag">A LITTLE PAUSE FROM THE MYSTERY</div>
 
-    <p class="gold-text">A COLLECTION OF MEMORIES</p>
+    <h2>Moments worth <em>remembering.</em></h2>
 
-    <h2>Beautiful You, Shafquat! 💖</h2>
-
-    <p class="description">
-        Every picture tells a story.
-        And every memory is special.
+    <p class="muted">
+        Three pictures. Countless reasons to smile.
     </p>
 
-    <div class="gallery">
+    <div class="memory-grid">
 
-        <div class="photo-card">
-            <img src="photo1.webp" alt="Memory 1">
-            <p>A Beautiful Smile ✨</p>
-        </div>
+        <figure class="memory memory-large">
+            <img src="photo1.webp" alt="Shafquat memory one">
+            <figcaption>THE BEAUTIFUL DETAILS</figcaption>
+        </figure>
 
-        <div class="photo-card">
-            <img src="photo2.webp" alt="Memory 2">
-            <p>Always Stay Happy ❤️</p>
-        </div>
+        <figure class="memory">
+            <img src="photo2.webp" alt="Shafquat memory two">
+            <figcaption>THE BEAUTIFUL SMILE</figcaption>
+        </figure>
 
-        <div class="photo-card">
-            <img src="photo3.webp" alt="Memory 3">
-            <p>Forever Special 🌸</p>
-        </div>
+        <figure class="memory">
+            <img src="photo3.webp" alt="Shafquat memory three">
+            <figcaption>THE SPECIAL MOMENT</figcaption>
+        </figure>
 
     </div>
 
-    <p class="description">
-        And now... something magical is waiting! 🎂
-    </p>
+    <div class="memory-quote">
+        "Some memories become timeless."
+    </div>
 
-    <button class="main-btn" id="galleryNext">
-        NEXT SURPRISE →
+    <button class="gold-button" id="toCake">
+        THE FINAL CELEBRATION →
     </button>
 
 </section>
 
 
-<!-- CAKE SCREEN -->
+<!-- CAKE -->
+<section class="page" id="cake">
 
-<section class="screen" id="cakeScreen">
+    <div class="section-tag">THE MOMENT HAS ARRIVED</div>
 
-    <p class="gold-text">MISSION 03 / 03</p>
+    <h2>Make a wish, <em>Shafquat.</em></h2>
 
-    <h2>Make A Birthday Wish! 🎂</h2>
-
-    <p class="description">
-        Close your eyes, make a wish and blow out all the candles!
+    <p class="muted">
+        Tap all five candles to blow them out.
     </p>
 
-    <div class="cake-container">
+    <div class="cake-scene">
 
-        <div class="candles">
-
-            <button class="candle">🔥</button>
-            <button class="candle">🔥</button>
-            <button class="candle">🔥</button>
-
+        <div class="cake-candles">
+            <button class="flame">🕯️</button>
+            <button class="flame">🕯️</button>
+            <button class="flame">🕯️</button>
+            <button class="flame">🕯️</button>
+            <button class="flame">🕯️</button>
         </div>
 
         <div class="cake-top"></div>
 
         <div class="cake-body">
-
-            <div class="cake-decoration">HAPPY BIRTHDAY</div>
-
+            HAPPY BIRTHDAY
         </div>
+
+        <div class="cake-bottom"></div>
 
         <div class="cake-plate"></div>
 
     </div>
 
-    <p class="progress" id="candleProgress">
-        3 Candles Remaining
-    </p>
+    <p id="candleStatus">5 candles are still glowing.</p>
+
+    <div class="wish-text" id="wishText">
+        ✨ Make your biggest wish! ✨
+    </div>
 
 </section>
 
 
-<!-- FINAL CELEBRATION -->
+<!-- FINAL -->
+<section class="page" id="final">
 
-<section class="screen" id="finale">
+    <div class="final-crown">♛</div>
 
-    <div class="celebration-emoji">🎆🎉🎆</div>
+    <div class="section-tag">THE CELEBRATION BEGINS</div>
 
-    <p class="gold-text">THE BIG DAY IS HERE!</p>
+    <h1 class="final-title">
+        HAPPY<br>
+        <em>BIRTHDAY</em><br>
+        SHAFQUAT.
+    </h1>
 
-    <h1>HAPPY BIRTHDAY<br>
-    <span>SHAFQUAT!</span> 🎂</h1>
-
-    <p class="description">
-        May your life always shine brighter than the stars.
-        May your dreams come true and happiness follow you
-        everywhere. ❤️
+    <p class="final-sub">
+        Today is all about you. Keep shining.
     </p>
 
-    <div class="gift-box" id="giftBox">
-        🎁
+    <div class="final-photo">
+        <img src="photo3.webp" alt="Birthday star">
     </div>
 
-    <p class="gift-hint">
-        Tap the gift to unlock your special letter 💌
-    </p>
-
-    <div class="letter" id="birthdayLetter">
-
-        <h2>A Letter For You ❤️</h2>
-
-        <p>
-            Dear Shafquat,
-            <br><br>
-            On your special day, I just want to wish you
-            endless happiness, success and beautiful memories.
-            <br><br>
-            Keep smiling, keep shining and never stop being
-            the wonderful person you are.
-            <br><br>
-            May this new year of your life bring you everything
-            your heart wishes for.
-            <br><br>
-            Happy Birthday once again! 🥳
-            <br><br>
-            With lots of love ❤️
-        </p>
-
-    </div>
-
-    <button class="main-btn" id="replayBtn">
-        REPLAY SURPRISE ↻
+    <button class="gold-button" id="openLetter">
+        OPEN YOUR SPECIAL LETTER 💌
     </button>
 
-    <p class="small-text">
-        Created with love, just for Shafquat ❤️
-    </p>
+    <article class="letter" id="letter">
+
+        <div class="letter-top">A LETTER JUST FOR YOU</div>
+
+        <h2>Dear Shafquat,</h2>
+
+        <p>
+            Some people make ordinary moments feel special.
+            And some people deserve to be celebrated in the
+            most beautiful way.
+
+            <br><br>
+
+            Today, I wish you endless happiness, genuine smiles,
+            success in everything you do and countless beautiful
+            memories.
+
+            <br><br>
+
+            May every new chapter of your life be better than
+            the last one. Never stop dreaming, never stop smiling
+            and always keep being yourself.
+
+            <br><br>
+
+            You deserve all the happiness in the world.
+
+            <br><br>
+
+            Happy Birthday, Shafquat! ❤️
+        </p>
+
+        <div class="letter-sign">WITH LOVE ♡</div>
+
+    </article>
+
+    <button class="restart" id="restart">
+        EXPERIENCE AGAIN ↗
+    </button>
 
 </section>
 
 </main>
 
-
-<div class="toast" id="toast"></div>
-
-<canvas id="celebrationCanvas"></canvas>
+<div id="celebration"></div>
 
 <script src="script.js"></script>
 
