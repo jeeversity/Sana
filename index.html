@@ -1,162 +1,260 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthday Surprise 🎂</title>
+
+<title>Happy Birthday Shafquat 🎂</title>
+
 <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-<div class="stars"></div>
+<div class="background-stars"></div>
 
-<main class="app">
+<button id="musicBtn" class="music-btn">🎵 Music OFF</button>
+
+<main class="container">
+
+<!-- WELCOME SCREEN -->
 
 <section class="screen active" id="welcome">
-    <div class="orb">✨</div>
-    <p class="eyebrow">A LITTLE SURPRISE IS WAITING</p>
 
-    <h1>Hey <span id="friendName">Bestie</span>! 💜</h1>
+    <div class="crown">👑</div>
 
-    <p class="lead">
-    Aaj tumhare liye kuch special banaya hai...<br>
-    Ready ho ek birthday adventure ke liye?
+    <p class="gold-text">A SPECIAL SURPRISE FOR YOU</p>
+
+    <h1>Happy Birthday<br>
+    <span>Shafquat</span> 💖</h1>
+
+    <p class="description">
+        Someone has created something special just for you.
+        Are you ready for this beautiful surprise?
     </p>
 
-    <button class="primary" id="startBtn">
-    Let's Begin →
+    <button class="main-btn" id="startBtn">
+        START YOUR SURPRISE ✨
     </button>
+
+    <p class="small-text">Made with ❤️ just for you</p>
+
 </section>
 
+
+<!-- TASK 1 -->
 
 <section class="screen" id="task1">
 
-    <p class="step">01 / 03 ✦ WISH HUNT</p>
+    <p class="gold-text">MISSION 01 / 03</p>
 
-    <h2>Sabse pehle...<br>
-    <em>3 Hidden Wishes</em> dhoondo!</h2>
+    <h2>Find The Hidden Stars ⭐</h2>
 
-    <p class="muted">Chamakte Stars ko tap karo ✨</p>
+    <p class="description">
+        Find all 3 magical stars to unlock your next surprise!
+    </p>
 
-    <div class="wish-area">
+    <div class="star-area">
 
-        <button class="wish-star" style="--x:18%;--y:25%">✦</button>
+        <button class="hidden-star" style="--x:15%;--y:25%">⭐</button>
 
-        <button class="wish-star" style="--x:73%;--y:19%">✦</button>
+        <button class="hidden-star" style="--x:75%;--y:20%">⭐</button>
 
-        <button class="wish-star" style="--x:53%;--y:70%">✦</button>
+        <button class="hidden-star" style="--x:50%;--y:75%">⭐</button>
 
     </div>
 
-    <p class="progress" id="wishProgress">0 / 3 wishes found</p>
+    <p class="progress" id="starProgress">
+        0 / 3 Stars Found
+    </p>
 
 </section>
 
+
+<!-- TASK 2 -->
 
 <section class="screen" id="task2">
 
-    <p class="step">02 / 03 ✦ QUICK QUIZ</p>
+    <p class="gold-text">MISSION 02 / 03</p>
 
-    <div class="emoji-big">🧠</div>
+    <div class="big-emoji">🧠</div>
 
-    <h2>Ek Important Sawaal!</h2>
+    <h2>A Little Birthday Quiz!</h2>
 
-    <p class="lead">Aaj ka din kis ke naam hai?</p>
+    <p class="description">
+        Who is the most special person today?
+    </p>
 
-    <div class="answers">
+    <div class="quiz-options">
 
-        <button class="answer">Monday ke naam 😴</button>
-
-        <button class="answer correct">
-        Birthday Star ke naam! 🌟
+        <button class="quiz-btn">
+            My Best Friend ❤️
         </button>
 
-        <button class="answer">Homework ke naam 📚</button>
+        <button class="quiz-btn correct">
+            SHAFQUAT! 👑
+        </button>
+
+        <button class="quiz-btn">
+            Nobody 😜
+        </button>
 
     </div>
 
-    <p class="feedback" id="quizFeedback"></p>
+    <p id="quizMessage"></p>
 
 </section>
 
 
-<section class="screen" id="task3">
+<!-- PHOTO GALLERY -->
 
-    <p class="step">03 / 03 ✦ MAKE A WISH</p>
+<section class="screen" id="gallery">
 
-    <div class="emoji-big">🕯️</div>
+    <p class="gold-text">A COLLECTION OF MEMORIES</p>
 
-    <h2>Ab Birthday Wish Maango!</h2>
+    <h2>Beautiful You, Shafquat! 💖</h2>
 
-    <p class="lead">
-    Candles par tap karke unhe blow out karo.
+    <p class="description">
+        Every picture tells a story.
+        And every memory is special.
     </p>
 
-    <div class="cake-wrap">
+    <div class="gallery">
 
-        <div class="flames">
+        <div class="photo-card">
+            <img src="photo1.webp" alt="Memory 1">
+            <p>A Beautiful Smile ✨</p>
+        </div>
 
-            <button class="flame">🔥</button>
-            <button class="flame">🔥</button>
-            <button class="flame">🔥</button>
+        <div class="photo-card">
+            <img src="photo2.webp" alt="Memory 2">
+            <p>Always Stay Happy ❤️</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="photo3.webp" alt="Memory 3">
+            <p>Forever Special 🌸</p>
+        </div>
+
+    </div>
+
+    <p class="description">
+        And now... something magical is waiting! 🎂
+    </p>
+
+    <button class="main-btn" id="galleryNext">
+        NEXT SURPRISE →
+    </button>
+
+</section>
+
+
+<!-- CAKE SCREEN -->
+
+<section class="screen" id="cakeScreen">
+
+    <p class="gold-text">MISSION 03 / 03</p>
+
+    <h2>Make A Birthday Wish! 🎂</h2>
+
+    <p class="description">
+        Close your eyes, make a wish and blow out all the candles!
+    </p>
+
+    <div class="cake-container">
+
+        <div class="candles">
+
+            <button class="candle">🔥</button>
+            <button class="candle">🔥</button>
+            <button class="candle">🔥</button>
 
         </div>
 
-        <div class="cake">
+        <div class="cake-top"></div>
 
-            <div class="icing"></div>
+        <div class="cake-body">
 
-            <div class="cake-face">HBD!</div>
+            <div class="cake-decoration">HAPPY BIRTHDAY</div>
 
         </div>
 
-        <div class="plate"></div>
+        <div class="cake-plate"></div>
 
     </div>
 
     <p class="progress" id="candleProgress">
-    3 candles glowing
+        3 Candles Remaining
     </p>
 
 </section>
 
 
-<section class="screen finale" id="finale">
+<!-- FINAL CELEBRATION -->
 
-    <div class="firework">🎆</div>
+<section class="screen" id="finale">
 
-    <p class="eyebrow">MISSION COMPLETED</p>
+    <div class="celebration-emoji">🎆🎉🎆</div>
 
-    <h1>
-    HAPPY BIRTHDAY<br>
-    <span id="finalName">Bestie</span>! 🎂
-    </h1>
+    <p class="gold-text">THE BIG DAY IS HERE!</p>
 
-    <p class="lead">
-    Tumhari life hamesha khushiyon,<br>
-    laughter aur beautiful memories<br>
-    se bhari rahe. 💖
+    <h1>HAPPY BIRTHDAY<br>
+    <span>SHAFQUAT!</span> 🎂</h1>
+
+    <p class="description">
+        May your life always shine brighter than the stars.
+        May your dreams come true and happiness follow you
+        everywhere. ❤️
     </p>
 
-    <div class="gift" id="gift">🎁</div>
+    <div class="gift-box" id="giftBox">
+        🎁
+    </div>
 
-    <p class="gift-hint">Gift box par tap karo 👆</p>
-
-    <p class="hidden-message" id="hiddenMessage">
-    You are one of a kind! 🥳
+    <p class="gift-hint">
+        Tap the gift to unlock your special letter 💌
     </p>
 
-    <button class="primary" id="replayBtn">
-    Replay Surprise ↻
+    <div class="letter" id="birthdayLetter">
+
+        <h2>A Letter For You ❤️</h2>
+
+        <p>
+            Dear Shafquat,
+            <br><br>
+            On your special day, I just want to wish you
+            endless happiness, success and beautiful memories.
+            <br><br>
+            Keep smiling, keep shining and never stop being
+            the wonderful person you are.
+            <br><br>
+            May this new year of your life bring you everything
+            your heart wishes for.
+            <br><br>
+            Happy Birthday once again! 🥳
+            <br><br>
+            With lots of love ❤️
+        </p>
+
+    </div>
+
+    <button class="main-btn" id="replayBtn">
+        REPLAY SURPRISE ↻
     </button>
+
+    <p class="small-text">
+        Created with love, just for Shafquat ❤️
+    </p>
 
 </section>
 
 </main>
 
+
 <div class="toast" id="toast"></div>
 
-<canvas id="confetti"></canvas>
+<canvas id="celebrationCanvas"></canvas>
 
 <script src="script.js"></script>
 
