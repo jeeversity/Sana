@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars"></div>
+
+<main class="app">
+
+<section class="screen active" id="welcome">
+    <div class="orb">✨</div>
+    <p class="eyebrow">A LITTLE SURPRISE IS WAITING</p>
+
+    <h1>Hey <span id="friendName">Bestie</span>! 💜</h1>
+
+    <p class="lead">
+    Aaj tumhare liye kuch special banaya hai...<br>
+    Ready ho ek birthday adventure ke liye?
+    </p>
+
+    <button class="primary" id="startBtn">
+    Let's Begin →
+    </button>
+</section>
+
+
+<section class="screen" id="task1">
+
+    <p class="step">01 / 03 ✦ WISH HUNT</p>
+
+    <h2>Sabse pehle...<br>
+    <em>3 Hidden Wishes</em> dhoondo!</h2>
+
+    <p class="muted">Chamakte Stars ko tap karo ✨</p>
+
+    <div class="wish-area">
+
+        <button class="wish-star" style="--x:18%;--y:25%">✦</button>
+
+        <button class="wish-star" style="--x:73%;--y:19%">✦</button>
+
+        <button class="wish-star" style="--x:53%;--y:70%">✦</button>
+
+    </div>
+
+    <p class="progress" id="wishProgress">0 / 3 wishes found</p>
+
+</section>
+
+
+<section class="screen" id="task2">
+
+    <p class="step">02 / 03 ✦ QUICK QUIZ</p>
+
+    <div class="emoji-big">🧠</div>
+
+    <h2>Ek Important Sawaal!</h2>
+
+    <p class="lead">Aaj ka din kis ke naam hai?</p>
+
+    <div class="answers">
+
+        <button class="answer">Monday ke naam 😴</button>
+
+        <button class="answer correct">
+        Birthday Star ke naam! 🌟
+        </button>
+
+        <button class="answer">Homework ke naam 📚</button>
+
+    </div>
+
+    <p class="feedback" id="quizFeedback"></p>
+
+</section>
+
+
+<section class="screen" id="task3">
+
+    <p class="step">03 / 03 ✦ MAKE A WISH</p>
+
+    <div class="emoji-big">🕯️</div>
+
+    <h2>Ab Birthday Wish Maango!</h2>
+
+    <p class="lead">
+    Candles par tap karke unhe blow out karo.
+    </p>
+
+    <div class="cake-wrap">
+
+        <div class="flames">
+
+            <button class="flame">🔥</button>
+            <button class="flame">🔥</button>
+            <button class="flame">🔥</button>
+
+        </div>
+
+        <div class="cake">
+
+            <div class="icing"></div>
+
+            <div class="cake-face">HBD!</div>
+
+        </div>
+
+        <div class="plate"></div>
+
+    </div>
+
+    <p class="progress" id="candleProgress">
+    3 candles glowing
+    </p>
+
+</section>
+
+
+<section class="screen finale" id="finale">
+
+    <div class="firework">🎆</div>
+
+    <p class="eyebrow">MISSION COMPLETED</p>
+
+    <h1>
+    HAPPY BIRTHDAY<br>
+    <span id="finalName">Bestie</span>! 🎂
+    </h1>
+
+    <p class="lead">
+    Tumhari life hamesha khushiyon,<br>
+    laughter aur beautiful memories<br>
+    se bhari rahe. 💖
+    </p>
+
+    <div class="gift" id="gift">🎁</div>
+
+    <p class="gift-hint">Gift box par tap karo 👆</p>
+
+    <p class="hidden-message" id="hiddenMessage">
+    You are one of a kind! 🥳
+    </p>
+
+    <button class="primary" id="replayBtn">
+    Replay Surprise ↻
+    </button>
+
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<canvas id="confetti"></canvas>
+
+<script src="script.js"></script>
+
+</body>
+</html>
