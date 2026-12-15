@@ -1,28 +1,19 @@
-// ===================================
-// SHAFQUAT BIRTHDAY SURPRISE
-// COMPLETE JAVASCRIPT
-// ===================================
+/* =================================
+   SHAFQUAT LUXURY EXPERIENCE
+================================= */
+
+const $ = id => document.getElementById(id);
 
 
-// PERSONAL MESSAGE
+// PAGE NAVIGATION
 
-const FRIEND_NAME = "Shafquat";
+function go(id) {
 
-const SECRET_MESSAGE =
-"Dear Shafquat, You are truly special! Keep smiling and shining forever. Happy Birthday! ❤️";
-
-
-// SCREEN MANAGEMENT
-
-const screens = document.querySelectorAll(".screen");
-
-function showScreen(id) {
-
-    screens.forEach(screen => {
-        screen.classList.remove("active");
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
     });
 
-    document.getElementById(id).classList.add("active");
+    $(id).classList.add("active");
 
     window.scrollTo({
         top: 0,
@@ -32,546 +23,501 @@ function showScreen(id) {
 }
 
 
-// TOAST MESSAGE
+// INTRO
 
-function showToast(message) {
-
-    const toast = document.getElementById("toast");
-
-    toast.textContent = message;
-
-    toast.classList.add("show");
-
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 1800);
-
-}
+$("begin").onclick = () => {
+    go("musicPage");
+};
 
 
-// WELCOME
+// MUSIC BUTTON
 
-document.getElementById("startBtn").addEventListener("click", () => {
+$("soundBtn").onclick = () => {
+    go("musicPage");
+};
 
-    showScreen("task1");
+
+// NAVIGATION BUTTONS
+
+document.querySelectorAll("[data-next]").forEach(button => {
+
+    button.onclick = () => {
+        go(button.dataset.next);
+    };
 
 });
 
 
-// ===================================
-// TASK 1: HIDDEN STARS
-// ===================================
+// =================================
+// FIVE HARD PUZZLES
+// =================================
 
-let starsFound = 0;
+const puzzles = [
 
-const starMessages = [
+{
+    name: "CRYPTIC CODE",
+    icon: "⌘",
+    title: "The Caesar Cipher",
 
-    "Wish 1: May your smile never fade! ❤️",
+    description:
+    "A secret message was encrypted by shifting every English letter forward by 3 places. Decode the message to discover the hidden name.",
 
-    "Wish 2: May all your dreams come true! ✨",
+    clue: "VKDI",
 
-    "Wish 3: Stay happy forever! 🌸"
+    extra:
+    "Example: A becomes D, B becomes E, C becomes F. Reverse the process to decode the message.",
+
+    answer: "SHAF",
+
+    hint:
+    "Move every letter 3 places BACKWARD in the alphabet."
+},
+
+{
+    name: "NUMBER SEQUENCE",
+    icon: "∑",
+    title: "The Missing Number",
+
+    description:
+    "A mathematician left a mysterious number sequence. Find the next number. Identify the pattern before answering.",
+
+    clue: "2, 6, 12, 20, 30, 42, ?",
+
+    extra:
+    "Look at the difference between consecutive numbers. The difference itself follows a pattern.",
+
+    answer: "56",
+
+    hint:
+    "The differences are 4, 6, 8, 10, 12. What comes next?"
+},
+
+{
+    name: "LOGIC MYSTERY",
+    icon: "♟",
+    title: "The Three Boxes",
+
+    description:
+    "There are three boxes: Red, Blue and Green. Exactly one contains a golden key. All three statements are shown below. Exactly ONE statement is true.",
+
+    clue: "FIND THE GOLDEN KEY",
+
+    extra:
+    '<span class="rule">RED BOX: "The key is not in the Red box."</span>' +
+    '<span class="rule">BLUE BOX: "The key is in the Red box."</span>' +
+    '<span class="rule">GREEN BOX: "The key is not in the Blue box."</span>' +
+    "Which box contains the key? Enter RED, BLUE or GREEN.",
+
+    answer: "BLUE",
+
+    hint:
+    "Test each possible box. If the key is in BLUE, check all three statements."
+},
+
+{
+    name: "BINARY DECODER",
+    icon: "01",
+    title: "Decode The Digital Secret",
+
+    description:
+    "The secret message is written in 8-bit binary ASCII. Convert each group into a letter to reveal the word.",
+
+    clue:
+    "01001000 01000001 01010000 01010000 01011001",
+
+    extra:
+    "Each 8-bit group represents one English character. Decode all five groups.",
+
+    answer: "HAPPY",
+
+    hint:
+    "Convert binary into decimal first. Then use the ASCII character table."
+},
+
+{
+    name: "FINAL PASSWORD",
+    icon: "♛",
+    title: "The Ultimate Password",
+
+    description:
+    "You have completed four missions. Now combine your discoveries to unlock the final birthday celebration.",
+
+    clue: "MISSION 1 + MISSION 2 + MISSION 4",
+
+    extra:
+    "Combine the first decoded name, the second mission's number and the fourth mission's word. Format: NAME-NUMBER-WORD.",
+
+    answer: "SHAF-56-HAPPY",
+
+    hint:
+    "Join your previous answers using hyphens. Example: SHAF-56-HAPPY."
+}
 
 ];
 
-document.querySelectorAll(".hidden-star").forEach((star, index) => {
 
-    star.addEventListener("click", () => {
+let current = 0;
+let solved = [];
+let hintUsed = false;
+let checking = false;
 
-        if (star.classList.contains("found")) return;
 
-        star.classList.add("found");
+// START MISSIONS
 
-        starsFound++;
+$("startMissions").onclick = () => {
 
-        document.getElementById("starProgress").textContent =
-        starsFound + " / 3 Stars Found";
+    current = 0;
+    solved = [];
 
-        showToast(starMessages[index]);
+    loadPuzzle();
 
-        if (starsFound === 3) {
+    go("puzzle");
 
-            setTimeout(() => {
-                showScreen("task2");
-            }, 1200);
+};
 
-        }
 
-    });
+// LOAD PUZZLE
 
-});
+function loadPuzzle() {
 
+    const p = puzzles[current];
 
-// ===================================
-// TASK 2: QUIZ
-// ===================================
+    $("missionNumber").textContent =
+    `MISSION 0${current + 1} / 05`;
 
-document.querySelectorAll(".quiz-btn").forEach(button => {
+    $("progressBar").style.width =
+    `${current * 20}%`;
 
-    button.addEventListener("click", () => {
+    $("puzzleIcon").textContent = p.icon;
 
-        if (button.classList.contains("correct")) {
+    $("puzzleType").textContent = p.name;
 
-            document.getElementById("quizMessage").textContent =
-            "Correct Answer! Shafquat is the Birthday Star! 👑";
+    $("puzzleTitle").textContent = p.title;
 
-            setTimeout(() => {
-                showScreen("gallery");
-            }, 1300);
+    $("puzzleDescription").textContent = p.description;
 
-        } else {
+    $("clueBox").textContent = p.clue;
 
-            document.getElementById("quizMessage").textContent =
-            "Oops! Try again! 😜";
+    $("puzzleExtra").innerHTML = p.extra;
 
-        }
+    $("answerInput").value = "";
 
-    });
+    $("feedback").textContent = "";
 
-});
+    $("hintText").textContent = "";
 
+    $("hintButton").textContent = "UNLOCK A HINT";
 
-// ===================================
-// PHOTO GALLERY
-// ===================================
+    hintUsed = false;
 
-document.getElementById("galleryNext").addEventListener("click", () => {
+    checking = false;
 
-    showScreen("cakeScreen");
+    $("submitAnswer").disabled = false;
 
-});
-
-
-// ===================================
-// TASK 3: BIRTHDAY CANDLES
-// ===================================
-
-let candlesLeft = 3;
-
-document.querySelectorAll(".candle").forEach(candle => {
-
-    candle.addEventListener("click", () => {
-
-        if (candle.classList.contains("off")) return;
-
-        candle.classList.add("off");
-
-        candlesLeft--;
-
-        document.getElementById("candleProgress").textContent =
-        candlesLeft + " Candles Remaining";
-
-        if (candlesLeft === 0) {
-
-            document.getElementById("candleProgress").textContent =
-            "Your Birthday Wish Is On Its Way! ✨";
-
-            showToast("Get ready for your celebration! 🎉");
-
-            setTimeout(() => {
-
-                showScreen("finale");
-
-                startFireworks();
-
-            }, 1200);
-
-        }
-
-    });
-
-});
-
-
-// ===================================
-// GIFT BOX AND SECRET LETTER
-// ===================================
-
-document.getElementById("giftBox").addEventListener("click", () => {
-
-    const letter = document.getElementById("birthdayLetter");
-
-    letter.classList.add("show");
-
-    document.querySelector(".gift-hint").textContent =
-    "Your special letter has been unlocked! ❤️";
-
-    startFireworks();
-
-});
-
-
-// ===================================
-// BACKGROUND MUSIC
-// Generated birthday melody
-// ===================================
-
-let audioContext = null;
-
-let musicTimer = null;
-
-let musicPlaying = false;
-
-let noteIndex = 0;
-
-const melody = [
-
-    523.25, 523.25, 587.33, 523.25,
-    698.46, 659.25,
-
-    523.25, 523.25, 587.33, 523.25,
-    783.99, 698.46,
-
-    523.25, 523.25, 1046.50, 880,
-    698.46, 659.25, 587.33,
-
-    932.33, 932.33, 880, 698.46,
-    783.99, 698.46
-
-];
-
-function playNote(frequency) {
-
-    if (!audioContext || !musicPlaying) return;
-
-    const oscillator = audioContext.createOscillator();
-
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sine";
-
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.07,
-        audioContext.currentTime + 0.05
-    );
-
-    gain.gain.exponentialRampToValueAtTime(
-        0.0001,
-        audioContext.currentTime + 0.38
-    );
-
-    oscillator.connect(gain);
-
-    gain.connect(audioContext.destination);
-
-    oscillator.start();
-
-    oscillator.stop(audioContext.currentTime + 0.4);
+    $("submitAnswer").textContent = "SUBMIT ANSWER →";
 
 }
 
-function startMusic() {
 
-    if (!audioContext) {
+// CHECK ANSWER
 
-        audioContext = new (
-            window.AudioContext ||
-            window.webkitAudioContext
-        )();
+function checkAnswer() {
+
+    if (checking) return;
+
+    const input = $("answerInput").value
+        .trim()
+        .toUpperCase()
+        .replace(/\s+/g, "");
+
+    const correct = puzzles[current].answer
+        .toUpperCase()
+        .replace(/\s+/g, "");
+
+    if (!input) {
+
+        $("feedback").textContent =
+        "Please enter an answer first.";
+
+        return;
 
     }
 
-    audioContext.resume();
+    if (input === correct) {
 
-    musicPlaying = true;
+        checking = true;
 
-    noteIndex = 0;
+        solved.push(current);
 
-    playNextNote();
+        $("feedback").style.color = "#d7b56d";
 
-    musicTimer = setInterval(playNextNote, 450);
+        $("feedback").textContent =
+        "ACCESS GRANTED ✓ — MISSION COMPLETED";
 
-    document.getElementById("musicBtn").textContent =
-    "🎵 Music ON";
+        $("progressBar").style.width =
+        `${(current + 1) * 20}%`;
 
-}
+        $("submitAnswer").disabled = true;
 
-function playNextNote() {
+        $("submitAnswer").textContent =
+        "MISSION UNLOCKED ✓";
 
-    if (!musicPlaying) return;
+        setTimeout(() => {
 
-    playNote(melody[noteIndex]);
+            current++;
 
-    noteIndex++;
+            if (current < puzzles.length) {
 
-    if (noteIndex >= melody.length) {
-        noteIndex = 0;
-    }
+                loadPuzzle();
 
-}
+            } else {
 
-function stopMusic() {
+                $("progressBar").style.width = "100%";
 
-    musicPlaying = false;
+                go("memories");
 
-    clearInterval(musicTimer);
+                celebrate();
 
-    document.getElementById("musicBtn").textContent =
-    "🎵 Music OFF";
+            }
 
-}
-
-document.getElementById("musicBtn").addEventListener("click", () => {
-
-    if (musicPlaying) {
-
-        stopMusic();
+        }, 1500);
 
     } else {
 
-        startMusic();
+        $("feedback").style.color = "#ff998c";
 
+        $("feedback").textContent =
+        "ACCESS DENIED. Think again. Try another approach.";
+
+    }
+
+}
+
+
+// SUBMIT BUTTON
+
+$("submitAnswer").onclick = checkAnswer;
+
+
+// ENTER KEY
+
+$("answerInput").addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+        checkAnswer();
     }
 
 });
 
 
-// ===================================
-// FIREWORKS AND CONFETTI
-// ===================================
+// HINT SYSTEM
 
-const canvas = document.getElementById("celebrationCanvas");
+$("hintButton").onclick = () => {
 
-const ctx = canvas.getContext("2d");
+    if (!hintUsed) {
 
-let particles = [];
+        $("hintText").textContent =
+        "HINT: " + puzzles[current].hint;
 
-let animationRunning = false;
+        $("hintButton").textContent =
+        "HINT UNLOCKED";
 
-function resizeCanvas() {
+        hintUsed = true;
 
-    canvas.width = window.innerWidth;
+    } else {
 
-    canvas.height = window.innerHeight;
-
-}
-
-resizeCanvas();
-
-window.addEventListener("resize", resizeCanvas);
-
-
-function createFirework(x, y) {
-
-    const colors = [
-        "#FFD700",
-        "#FF69B4",
-        "#00FFFF",
-        "#FFFFFF",
-        "#FFA500",
-        "#B388FF"
-    ];
-
-    const color = colors[
-        Math.floor(Math.random() * colors.length)
-    ];
-
-    for (let i = 0; i < 65; i++) {
-
-        const angle = Math.PI * 2 * Math.random();
-
-        const speed = 1 + Math.random() * 5;
-
-        particles.push({
-
-            x: x,
-
-            y: y,
-
-            vx: Math.cos(angle) * speed,
-
-            vy: Math.sin(angle) * speed,
-
-            life: 1,
-
-            color: color,
-
-            size: 2 + Math.random() * 3
-
-        });
+        $("hintText").textContent =
+        "Keep thinking. You can solve this!";
 
     }
 
-}
+};
 
 
-function startFireworks() {
+// =================================
+// PHOTO GALLERY TO CAKE
+// =================================
 
-    if (!animationRunning) {
+$("toCake").onclick = () => {
 
-        animationRunning = true;
+    go("cake");
 
-        animateFireworks();
-
-    }
-
-    // Several fireworks at different positions
-
-    for (let i = 0; i < 5; i++) {
-
-        setTimeout(() => {
-
-            createFirework(
-                Math.random() * canvas.width,
-                Math.random() * canvas.height * 0.65
-            );
-
-        }, i * 350);
-
-    }
-
-    // Additional celebration bursts
-
-    for (let i = 0; i < 3; i++) {
-
-        setTimeout(() => {
-
-            createConfetti();
-
-        }, i * 500);
-
-    }
-
-}
+};
 
 
-function createConfetti() {
+// =================================
+// BIRTHDAY CAKE
+// =================================
 
-    for (let i = 0; i < 45; i++) {
+let candlesLeft = 5;
 
-        particles.push({
+document.querySelectorAll(".flame").forEach(flame => {
 
-            x: Math.random() * canvas.width,
+    flame.onclick = () => {
 
-            y: -10,
+        if (flame.classList.contains("off")) return;
 
-            vx: (Math.random() - 0.5) * 4,
+        flame.classList.add("off");
 
-            vy: 2 + Math.random() * 4,
+        candlesLeft--;
 
-            life: 1.5,
+        $("candleStatus").textContent =
+        `${candlesLeft} candles are still glowing.`;
 
-            color: `hsl(${Math.random() * 360}, 90%, 65%)`,
+        if (candlesLeft === 0) {
 
-            size: 3 + Math.random() * 5
+            $("candleStatus").textContent =
+            "All candles are out! Your wish is released.";
 
-        });
+            $("wishText").textContent =
+            "✨ May all your wishes come true! ❤️";
 
-    }
+            celebrate();
 
-}
+            setTimeout(() => {
 
+                go("final");
 
-function animateFireworks() {
+                celebrate();
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles.forEach((p, index) => {
-
-        p.x += p.vx;
-
-        p.y += p.vy;
-
-        p.vy += 0.035;
-
-        p.life -= 0.012;
-
-        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
-
-        ctx.fillStyle = p.color;
-
-        ctx.beginPath();
-
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-
-        ctx.fill();
-
-        if (p.life <= 0) {
-
-            particles.splice(index, 1);
+            }, 1800);
 
         }
 
-    });
+    };
 
-    ctx.globalAlpha = 1;
+});
 
-    if (particles.length > 0 || animationRunning) {
 
-        requestAnimationFrame(animateFireworks);
+// =================================
+// FINAL LETTER
+// =================================
+
+$("openLetter").onclick = () => {
+
+    $("letter").classList.add("show");
+
+    $("openLetter").textContent =
+    "YOUR LETTER IS UNLOCKED ❤️";
+
+    celebrate();
+
+};
+
+
+// =================================
+// FIREWORKS & CELEBRATION
+// =================================
+
+function celebrate() {
+
+    const container = $("celebration");
+
+    const emojis = [
+        "✨",
+        "🎉",
+        "🎊",
+        "💛",
+        "⭐",
+        "🥳",
+        "🎂",
+        "💖"
+    ];
+
+    for (let i = 0; i < 55; i++) {
+
+        const item = document.createElement("div");
+
+        item.className = "burst";
+
+        item.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+        item.style.left =
+        Math.random() * 100 + "vw";
+
+        item.style.top =
+        Math.random() * 100 + "vh";
+
+        item.style.animationDelay =
+        Math.random() * 1.2 + "s";
+
+        container.appendChild(item);
+
+        setTimeout(() => {
+            item.remove();
+        }, 4000);
 
     }
 
 }
 
 
-// ===================================
-// REPLAY SURPRISE
-// ===================================
+// =================================
+// GOLDEN PARTICLES
+// =================================
 
-document.getElementById("replayBtn").addEventListener("click", () => {
+function createParticles() {
 
-    // Reset stars
+    const container = $("particles");
 
-    starsFound = 0;
+    for (let i = 0; i < 35; i++) {
 
-    document.querySelectorAll(".hidden-star").forEach(star => {
+        const particle = document.createElement("span");
 
-        star.classList.remove("found");
+        particle.className = "spark";
+
+        particle.style.left =
+        Math.random() * 100 + "%";
+
+        particle.style.animationDuration =
+        (5 + Math.random() * 10) + "s";
+
+        particle.style.animationDelay =
+        Math.random() * 10 + "s";
+
+        container.appendChild(particle);
+
+    }
+
+}
+
+createParticles();
+
+
+// =================================
+// RESTART EXPERIENCE
+// =================================
+
+$("restart").onclick = () => {
+
+    current = 0;
+
+    solved = [];
+
+    candlesLeft = 5;
+
+    document.querySelectorAll(".flame").forEach(flame => {
+
+        flame.classList.remove("off");
 
     });
 
-    document.getElementById("starProgress").textContent =
-    "0 / 3 Stars Found";
+    $("candleStatus").textContent =
+    "5 candles are still glowing.";
 
+    $("wishText").textContent =
+    "✨ Make your biggest wish! ✨";
 
-    // Reset quiz
+    $("letter").classList.remove("show");
 
-    document.getElementById("quizMessage").textContent = "";
+    $("openLetter").textContent =
+    "OPEN YOUR SPECIAL LETTER 💌";
 
+    $("progressBar").style.width = "0%";
 
-    // Reset candles
+    $("celebration").innerHTML = "";
 
-    candlesLeft = 3;
+    go("intro");
 
-    document.querySelectorAll(".candle").forEach(candle => {
-
-        candle.classList.remove("off");
-
-    });
-
-    document.getElementById("candleProgress").textContent =
-    "3 Candles Remaining";
-
-
-    // Reset letter
-
-    document.getElementById("birthdayLetter").classList.remove("show");
-
-    document.querySelector(".gift-hint").textContent =
-    "Tap the gift to unlock your special letter 💌";
-
-
-    // Stop old effects
-
-    particles = [];
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    animationRunning = false;
-
-
-    // Return to welcome
-
-    showScreen("welcome");
-
-});
-
-
-// ===================================
-// END OF BIRTHDAY SURPRISE
-// ===================================
+};
