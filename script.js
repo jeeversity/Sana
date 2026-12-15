@@ -1,288 +1,577 @@
-// PERSONAL DETAILS
+// ===================================
+// SHAFQUAT BIRTHDAY SURPRISE
+// COMPLETE JAVASCRIPT
+// ===================================
+
+
+// PERSONAL MESSAGE
 
 const FRIEND_NAME = "Shafquat";
 
 const SECRET_MESSAGE =
-"You are one of a kind. Stay awesome, keep smiling! 🥳";
-
-document.getElementById("friendName").textContent = FRIEND_NAME;
-
-document.getElementById("finalName").textContent = FRIEND_NAME;
-
-document.getElementById("hiddenMessage").textContent = SECRET_MESSAGE;
+"Dear Shafquat, You are truly special! Keep smiling and shining forever. Happy Birthday! ❤️";
 
 
 // SCREEN MANAGEMENT
 
-const screens = [...document.querySelectorAll(".screen")];
+const screens = document.querySelectorAll(".screen");
 
-function show(id) {
+function showScreen(id) {
 
     screens.forEach(screen => {
-        screen.classList.toggle("active", screen.id === id);
+        screen.classList.remove("active");
     });
 
-    window.scrollTo(0, 0);
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
 }
 
 
 // TOAST MESSAGE
 
-function toast(message) {
+function showToast(message) {
 
-    const t = document.getElementById("toast");
+    const toast = document.getElementById("toast");
 
-    t.textContent = message;
+    toast.textContent = message;
 
-    t.classList.add("show");
+    toast.classList.add("show");
 
     setTimeout(() => {
-        t.classList.remove("show");
-    }, 1700);
+        toast.classList.remove("show");
+    }, 1800);
 
 }
 
 
-// START BUTTON
+// WELCOME
 
-document.getElementById("startBtn").onclick = () => {
+document.getElementById("startBtn").addEventListener("click", () => {
 
-    show("task1");
+    showScreen("task1");
 
-};
+});
 
 
-// FIRST TASK: FIND STARS
+// ===================================
+// TASK 1: HIDDEN STARS
+// ===================================
 
-let found = 0;
+let starsFound = 0;
 
-document.querySelectorAll(".wish-star").forEach((star, i) => {
+const starMessages = [
 
-    star.onclick = () => {
+    "Wish 1: May your smile never fade! ❤️",
+
+    "Wish 2: May all your dreams come true! ✨",
+
+    "Wish 3: Stay happy forever! 🌸"
+
+];
+
+document.querySelectorAll(".hidden-star").forEach((star, index) => {
+
+    star.addEventListener("click", () => {
 
         if (star.classList.contains("found")) return;
 
         star.classList.add("found");
 
-        found++;
+        starsFound++;
 
-        document.getElementById("wishProgress").textContent =
-        `${found} / 3 wishes found`;
+        document.getElementById("starProgress").textContent =
+        starsFound + " / 3 Stars Found";
 
-        const messages = [
+        showToast(starMessages[index]);
 
-            "Wish 1: Hamesha haste rehna! 💖",
-
-            "Wish 2: Dreams poore hote rahein! 🌈",
-
-            "Wish 3: Dosti Forever! 🫶"
-
-        ];
-
-        toast(messages[i]);
-
-        if (found === 3) {
+        if (starsFound === 3) {
 
             setTimeout(() => {
-                show("task2");
-            }, 1100);
+                showScreen("task2");
+            }, 1200);
 
         }
 
-    };
+    });
 
 });
 
 
-// SECOND TASK: QUIZ
+// ===================================
+// TASK 2: QUIZ
+// ===================================
 
-document.querySelectorAll(".answer").forEach(button => {
+document.querySelectorAll(".quiz-btn").forEach(button => {
 
-    button.onclick = () => {
+    button.addEventListener("click", () => {
 
         if (button.classList.contains("correct")) {
 
-            document.getElementById("quizFeedback").textContent =
-            "Bilkul Sahi! Birthday Star! 🌟";
+            document.getElementById("quizMessage").textContent =
+            "Correct Answer! Shafquat is the Birthday Star! 👑";
 
             setTimeout(() => {
-                show("task3");
-            }, 1000);
+                showScreen("gallery");
+            }, 1300);
 
         } else {
 
-            document.getElementById("quizFeedback").textContent =
-            "Oops! Ek baar aur try karo 😄";
+            document.getElementById("quizMessage").textContent =
+            "Oops! Try again! 😜";
 
         }
 
-    };
+    });
 
 });
 
 
-// THIRD TASK: BLOW CANDLES
+// ===================================
+// PHOTO GALLERY
+// ===================================
 
-let candles = 3;
+document.getElementById("galleryNext").addEventListener("click", () => {
 
-document.querySelectorAll(".flame").forEach(flame => {
+    showScreen("cakeScreen");
 
-    flame.onclick = () => {
+});
 
-        if (flame.classList.contains("off")) return;
 
-        flame.classList.add("off");
+// ===================================
+// TASK 3: BIRTHDAY CANDLES
+// ===================================
 
-        candles--;
+let candlesLeft = 3;
+
+document.querySelectorAll(".candle").forEach(candle => {
+
+    candle.addEventListener("click", () => {
+
+        if (candle.classList.contains("off")) return;
+
+        candle.classList.add("off");
+
+        candlesLeft--;
 
         document.getElementById("candleProgress").textContent =
-        candles === 0
-        ? "Wish sent to the universe! ✨"
-        : `${candles} candles glowing`;
+        candlesLeft + " Candles Remaining";
 
-        if (candles === 0) {
+        if (candlesLeft === 0) {
+
+            document.getElementById("candleProgress").textContent =
+            "Your Birthday Wish Is On Its Way! ✨";
+
+            showToast("Get ready for your celebration! 🎉");
 
             setTimeout(() => {
 
-                show("finale");
+                showScreen("finale");
 
-                launchConfetti();
+                startFireworks();
 
-            }, 900);
+            }, 1200);
 
         }
 
-    };
+    });
 
 });
 
 
-// FINAL GIFT
+// ===================================
+// GIFT BOX AND SECRET LETTER
+// ===================================
 
-document.getElementById("gift").onclick = () => {
+document.getElementById("giftBox").addEventListener("click", () => {
 
-    document.getElementById("hiddenMessage")
-    .classList.add("show");
+    const letter = document.getElementById("birthdayLetter");
+
+    letter.classList.add("show");
 
     document.querySelector(".gift-hint").textContent =
-    "Surprise Unlocked! 💝";
+    "Your special letter has been unlocked! ❤️";
 
-    launchConfetti();
+    startFireworks();
 
-};
+});
 
 
-// CONFETTI ANIMATION
+// ===================================
+// BACKGROUND MUSIC
+// Generated birthday melody
+// ===================================
 
-function launchConfetti() {
+let audioContext = null;
 
-    const canvas = document.getElementById("confetti");
+let musicTimer = null;
 
-    const ctx = canvas.getContext("2d");
+let musicPlaying = false;
 
-    canvas.width = innerWidth;
+let noteIndex = 0;
 
-    canvas.height = innerHeight;
+const melody = [
 
-    const bits = Array.from({length: 170}, () => ({
+    523.25, 523.25, 587.33, 523.25,
+    698.46, 659.25,
 
-        x: Math.random() * canvas.width,
+    523.25, 523.25, 587.33, 523.25,
+    783.99, 698.46,
 
-        y: -20 - Math.random() * canvas.height,
+    523.25, 523.25, 1046.50, 880,
+    698.46, 659.25, 587.33,
 
-        size: 4 + Math.random() * 7,
+    932.33, 932.33, 880, 698.46,
+    783.99, 698.46
 
-        speed: 2 + Math.random() * 4,
+];
 
-        drift: (Math.random() - .5) * 2,
+function playNote(frequency) {
 
-        hue: Math.random() * 360,
+    if (!audioContext || !musicPlaying) return;
 
-        spin: Math.random() * 6
+    const oscillator = audioContext.createOscillator();
 
-    }));
+    const gain = audioContext.createGain();
 
-    let frame = 0;
+    oscillator.type = "sine";
 
-    function draw() {
+    oscillator.frequency.value = frequency;
 
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
 
-        bits.forEach(b => {
+    gain.gain.exponentialRampToValueAtTime(
+        0.07,
+        audioContext.currentTime + 0.05
+    );
 
-            b.y += b.speed;
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,
+        audioContext.currentTime + 0.38
+    );
 
-            b.x += b.drift;
+    oscillator.connect(gain);
 
-            b.spin += .08;
+    gain.connect(audioContext.destination);
 
-            ctx.save();
+    oscillator.start();
 
-            ctx.translate(b.x, b.y);
+    oscillator.stop(audioContext.currentTime + 0.4);
 
-            ctx.rotate(b.spin);
+}
 
-            ctx.fillStyle = `hsl(${b.hue},90%,70%)`;
+function startMusic() {
 
-            ctx.fillRect(
-                -b.size/2,
-                -b.size/2,
-                b.size,
-                b.size*1.6
-            );
+    if (!audioContext) {
 
-            ctx.restore();
-
-        });
-
-        frame++;
-
-        if (frame < 190) {
-
-            requestAnimationFrame(draw);
-
-        } else {
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        }
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
 
     }
 
-    draw();
+    audioContext.resume();
+
+    musicPlaying = true;
+
+    noteIndex = 0;
+
+    playNextNote();
+
+    musicTimer = setInterval(playNextNote, 450);
+
+    document.getElementById("musicBtn").textContent =
+    "🎵 Music ON";
+
+}
+
+function playNextNote() {
+
+    if (!musicPlaying) return;
+
+    playNote(melody[noteIndex]);
+
+    noteIndex++;
+
+    if (noteIndex >= melody.length) {
+        noteIndex = 0;
+    }
+
+}
+
+function stopMusic() {
+
+    musicPlaying = false;
+
+    clearInterval(musicTimer);
+
+    document.getElementById("musicBtn").textContent =
+    "🎵 Music OFF";
+
+}
+
+document.getElementById("musicBtn").addEventListener("click", () => {
+
+    if (musicPlaying) {
+
+        stopMusic();
+
+    } else {
+
+        startMusic();
+
+    }
+
+});
+
+
+// ===================================
+// FIREWORKS AND CONFETTI
+// ===================================
+
+const canvas = document.getElementById("celebrationCanvas");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+let animationRunning = false;
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+function createFirework(x, y) {
+
+    const colors = [
+        "#FFD700",
+        "#FF69B4",
+        "#00FFFF",
+        "#FFFFFF",
+        "#FFA500",
+        "#B388FF"
+    ];
+
+    const color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    for (let i = 0; i < 65; i++) {
+
+        const angle = Math.PI * 2 * Math.random();
+
+        const speed = 1 + Math.random() * 5;
+
+        particles.push({
+
+            x: x,
+
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+
+            vy: Math.sin(angle) * speed,
+
+            life: 1,
+
+            color: color,
+
+            size: 2 + Math.random() * 3
+
+        });
+
+    }
 
 }
 
 
-// REPLAY BUTTON
+function startFireworks() {
 
-document.getElementById("replayBtn").onclick = () => {
+    if (!animationRunning) {
 
-    found = 0;
+        animationRunning = true;
 
-    candles = 3;
+        animateFireworks();
 
-    document.querySelectorAll(".wish-star").forEach(star => {
-        star.classList.remove("found");
+    }
+
+    // Several fireworks at different positions
+
+    for (let i = 0; i < 5; i++) {
+
+        setTimeout(() => {
+
+            createFirework(
+                Math.random() * canvas.width,
+                Math.random() * canvas.height * 0.65
+            );
+
+        }, i * 350);
+
+    }
+
+    // Additional celebration bursts
+
+    for (let i = 0; i < 3; i++) {
+
+        setTimeout(() => {
+
+            createConfetti();
+
+        }, i * 500);
+
+    }
+
+}
+
+
+function createConfetti() {
+
+    for (let i = 0; i < 45; i++) {
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+
+            y: -10,
+
+            vx: (Math.random() - 0.5) * 4,
+
+            vy: 2 + Math.random() * 4,
+
+            life: 1.5,
+
+            color: `hsl(${Math.random() * 360}, 90%, 65%)`,
+
+            size: 3 + Math.random() * 5
+
+        });
+
+    }
+
+}
+
+
+function animateFireworks() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.vy += 0.035;
+
+        p.life -= 0.012;
+
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fill();
+
+        if (p.life <= 0) {
+
+            particles.splice(index, 1);
+
+        }
+
     });
 
-    document.getElementById("wishProgress").textContent =
-    "0 / 3 wishes found";
+    ctx.globalAlpha = 1;
 
-    document.querySelectorAll(".flame").forEach(flame => {
-        flame.classList.remove("off");
+    if (particles.length > 0 || animationRunning) {
+
+        requestAnimationFrame(animateFireworks);
+
+    }
+
+}
+
+
+// ===================================
+// REPLAY SURPRISE
+// ===================================
+
+document.getElementById("replayBtn").addEventListener("click", () => {
+
+    // Reset stars
+
+    starsFound = 0;
+
+    document.querySelectorAll(".hidden-star").forEach(star => {
+
+        star.classList.remove("found");
+
+    });
+
+    document.getElementById("starProgress").textContent =
+    "0 / 3 Stars Found";
+
+
+    // Reset quiz
+
+    document.getElementById("quizMessage").textContent = "";
+
+
+    // Reset candles
+
+    candlesLeft = 3;
+
+    document.querySelectorAll(".candle").forEach(candle => {
+
+        candle.classList.remove("off");
+
     });
 
     document.getElementById("candleProgress").textContent =
-    "3 candles glowing";
+    "3 Candles Remaining";
 
-    document.getElementById("quizFeedback").textContent = "";
 
-    document.getElementById("hiddenMessage").classList.remove("show");
+    // Reset letter
+
+    document.getElementById("birthdayLetter").classList.remove("show");
 
     document.querySelector(".gift-hint").textContent =
-    "Gift box par tap karo 👆";
+    "Tap the gift to unlock your special letter 💌";
 
-    show("welcome");
 
-};
+    // Stop old effects
+
+    particles = [];
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    animationRunning = false;
+
+
+    // Return to welcome
+
+    showScreen("welcome");
+
+});
+
+
+// ===================================
+// END OF BIRTHDAY SURPRISE
+// ===================================
